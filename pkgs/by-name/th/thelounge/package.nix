@@ -4,6 +4,7 @@
   fetchFromGitHub,
   fetchYarnDeps,
   nodejs,
+  nodejs-slim,
   yarn,
   fixup-yarn-lock,
   python3,
@@ -83,6 +84,8 @@ stdenv.mkDerivation (finalAttrs: {
   postInstall = ''
     rm -r $out/lib/node_modules/thelounge/node_modules/sqlite3/build/
   '';
+
+  disallowedReferences = [ nodejs-slim.src ];
 
   dontNpmPrune = true;
 
