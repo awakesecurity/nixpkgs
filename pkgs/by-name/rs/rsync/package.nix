@@ -4,6 +4,7 @@
   fetchurl,
 
   updateAutotoolsGnuConfigScriptsHook,
+  bashNonInteractive,
   perl,
 
   libiconv,
@@ -46,6 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive
     libiconv
     zlib
     popt
@@ -89,6 +91,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   doCheck = true;
+  strictDeps = true;
 
   __darwinAllowLocalNetworking = true;
 
