@@ -7937,8 +7937,6 @@ with pkgs;
   # pcre32 seems unused
   pcre-cpp = res.pcre.override { variant = "cpp"; };
 
-  pcre2 = callPackage ../development/libraries/pcre2 { };
-
   pdfhummus = libsForQt5.callPackage ../development/libraries/pdfhummus { };
 
   inherit
