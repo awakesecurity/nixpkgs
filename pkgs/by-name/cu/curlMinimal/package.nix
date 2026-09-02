@@ -314,6 +314,7 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = with lib.maintainers; [
       lovek323
       Scrumplex
+      tmarkus
     ];
     platforms = lib.platforms.all;
     # Fails to link against static gss
