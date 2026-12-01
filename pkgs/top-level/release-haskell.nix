@@ -280,6 +280,7 @@ let
         hledger-ui
         hledger-web
         hlint
+        hooky
         hpack
         hscolour
         hugs
