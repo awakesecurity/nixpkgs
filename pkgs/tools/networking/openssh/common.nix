@@ -264,25 +264,15 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru = {
     inherit withKerberos;
-    tests =
-      let
-        withThisSsh =
-          test:
-          test.extendNixOS {
-            module = {
-              services.openssh.package = lib.mkForce finalAttrs.finalPackage;
-            };
-          };
-      in
-      {
-        borgbackup-integration = withThisSsh nixosTests.borgbackup;
-        nixosTest = withThisSsh nixosTests.openssh;
-        initrd-network-openssh = withThisSsh nixosTests.systemd-initrd-networkd-ssh;
-        openssh = finalAttrs.finalPackage.overrideAttrs (previousAttrs: {
-          pname = previousAttrs.pname + "-test";
-          doCheck = true;
-        });
-      };
+    tests = {
+      borgbackup-integration = nixosTests.borgbackup;
+      nixosTest = nixosTests.openssh;
+      initrd-network-openssh = nixosTests.systemd-initrd-networkd-ssh;
+      openssh = finalAttrs.finalPackage.overrideAttrs (previousAttrs: {
+        pname = previousAttrs.pname + "-test";
+        doCheck = true;
+      });
+    };
   };
 
   meta = {
@@ -292,9 +282,7 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.bsd2;
     platforms = lib.platforms.unix ++ lib.platforms.windows;
     maintainers = extraMeta.maintainers or [ ];
-    teams = [ lib.teams.security-review ];
     mainProgram = "ssh";
-    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "openbsd" finalAttrs.version;
   }
   // extraMeta;
 })
