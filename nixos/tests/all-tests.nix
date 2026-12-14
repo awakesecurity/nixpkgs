@@ -955,9 +955,7 @@ in
     ];
     rancherDistro = "k3s";
   };
-  kafka = import ./kafka {
-    inherit runTest pkgs;
-  };
+  kafka = handleTest ./kafka { };
   kaidan = runTest ./kaidan;
   kanboard = runTest ./web-apps/kanboard.nix;
   kanidm = runTest ./kanidm.nix;

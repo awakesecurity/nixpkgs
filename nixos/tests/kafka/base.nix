@@ -1,17 +1,12 @@
-{
-  pkgs,
-  runTest,
-  lib,
-  ...
-}:
+{ pkgs, ... }:
 
-with lib;
+with pkgs.lib;
 
 let
   makeKafkaTest =
     name:
     { kafkaPackage }:
-    (runTest {
+    (import ../make-test-python.nix {
       inherit name;
 
       nodes = {
