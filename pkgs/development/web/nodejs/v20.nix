@@ -3,15 +3,11 @@
   stdenv,
   callPackage,
   fetchpatch2,
-  openssl,
-  python3,
-}:
+  ...
+}@args:
 
 let
-  buildNodejs = callPackage ./nodejs.nix {
-    inherit openssl;
-    python = python3;
-  };
+  buildNodejs = callPackage ./nodejs.nix args;
 
   gypPatches = callPackage ./gyp-patches.nix { } ++ [
     # Fixes builds with Nix sandbox on Darwin for gyp.
