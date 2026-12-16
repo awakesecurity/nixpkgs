@@ -6,6 +6,7 @@
   updateAutotoolsGnuConfigScriptsHook,
   bashNonInteractive,
   perl,
+  python3,
 
   libiconv,
   libidn2,
@@ -22,7 +23,7 @@
   enableOpenSSL ? config.rsync.enableOpenSSL or true,
   openssl,
   enableXXHash ? config.rsync.enableXXHash or true,
-  xxhash,
+  xxHash,
   enableZstd ? config.rsync.enableZstd or true,
   zstd,
 
