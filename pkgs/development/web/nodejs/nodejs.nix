@@ -15,7 +15,6 @@
   runCommand,
   buildPackages,
   testers,
-  brotli,
   # for `.pkgs` attribute
   callPackage,
   # Updater dependencies
@@ -102,7 +101,7 @@ let
   useSharedSQLite = lib.versionAtLeast version "22.5";
 
   sharedLibDeps = {
-    inherit brotli openssl zlib libuv;
+    inherit openssl zlib libuv;
   }
   // (lib.optionalAttrs useSharedSQLite {
     inherit sqlite;
