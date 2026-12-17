@@ -140,6 +140,8 @@ buildPythonPackage rec {
     "pyarrow/tests/test_flight.py::test_none_action_side_effect"
     # Fails to compile.
     "pyarrow/tests/test_cython.py::test_cython_api"
+    # see: https://github.com/apache/arrow/pull/47956
+    "pyarrow/tests/test_orc.py::test_timezone_absent"
   ]
   ++ lib.optionals (pythonAtLeast "3.11") [
     # Repr output is printing number instead of enum name so these tests fail
