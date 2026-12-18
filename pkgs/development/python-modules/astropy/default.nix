@@ -163,6 +163,9 @@ buildPythonPackage rec {
     # Tests run by nixpkgs should not be time-dependent for reproducibility.
     # See https://github.com/astropy/astropy/issues/20725
     "test_iers_b_out_of_range_handling"
+    # also disabled by debian see: https://sources.debian.org/patches/astropy/7.0.1-3/Weaken-or-ignore-tests-that-fail-in-future.patch
+    "test_iers"
+    "test_ut1"
   ];
   postCheck = ''
     rm conftest.py
